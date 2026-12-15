@@ -1,61 +1,110 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#100d1d">
-<title>AH DEALS — Săn deal thông minh</title>
+<meta name="theme-color" content="#171b38">
+<title>AH DEALS | Săn deal mỗi ngày</title>
 <style>
-:root{--bg:#0d0b16;--panel:#191528;--line:#302844;--purple:#a78bfa;--pink:#e879f9;--text:#f8f6ff;--muted:#b9b1cb;--green:#86efac}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#42235f 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
-a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:0 20px}
-header{position:sticky;top:0;z-index:5;background:#100d1deF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.head{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:950;letter-spacing:1px;font-size:21px}.brand b{color:var(--pink)}nav{display:flex;gap:20px;color:var(--muted);font-size:14px}nav a:hover{color:white}
-.hero{padding:54px 0 34px;display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center}.eyebrow{color:#e9b5ff;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-h1{font-size:clamp(38px,6vw,64px);line-height:1.03;letter-spacing:-2px;margin:12px 0}.grad{background:linear-gradient(90deg,#c4b5fd,#f0abfc);background-clip:text;color:transparent}
-.sub{color:var(--muted);max-width:610px;font-size:16px}.hero-art{border:1px solid #49345f;border-radius:25px;padding:24px;background:linear-gradient(145deg,#2a1d40,#151122);min-height:190px;display:flex;flex-direction:column;justify-content:space-between}.hero-art .big{font-size:54px}.hero-art strong{font-size:20px}
-.searchbar{display:flex;gap:10px;margin:12px 0 22px}.searchbar input{flex:1;min-width:0;background:#171324;border:1px solid var(--line);border-radius:12px;padding:13px 15px;color:white;font:inherit;outline:none}.searchbar input:focus{border-color:var(--purple)}
-.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid #493c60;color:#d9cfee;background:#1b1629;border-radius:99px;padding:8px 13px;cursor:pointer;font:inherit}.chip.active,.chip:hover{background:#49306e;border-color:#9270c9;color:white}
-.section{padding:25px 0 42px}.sectiontop{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}h2{font-size:26px;margin:0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
-.card{background:linear-gradient(155deg,#211a32,#171323);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}.visual{height:142px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#594079,#251a39 70%);font-size:58px}.content{padding:17px;display:flex;flex-direction:column;flex:1}.category{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#d8b4fe;font-weight:800}.card h3{margin:7px 0 4px;font-size:18px}.desc{color:var(--muted);font-size:13px;min-height:40px}.price{font-size:20px;font-weight:900;margin-top:10px}.commission{font-size:12px;color:var(--green);margin-top:2px}.action{margin-top:14px;border:1px solid #7656a4;background:#3a2856;color:white;border-radius:10px;padding:10px;text-align:center;font-weight:750;font-size:13px}.action:hover{background:#58377e}
-.notice{border:1px solid #594777;background:#1c172b;border-radius:15px;padding:16px;color:#d7cce9;font-size:13px}.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.how article{background:#171323;border:1px solid var(--line);border-radius:15px;padding:17px}.num{color:#e9b5ff;font-size:12px;font-weight:900;letter-spacing:1px}
-footer{border-top:1px solid var(--line);padding:25px 0 35px;color:var(--muted);font-size:12px}
-.empty{display:none;padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;margin-top:18px}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:36px}.hero-art{min-height:145px}.grid{grid-template-columns:repeat(2,1fr)}.how{grid-template-columns:1fr}nav{gap:12px;font-size:12px}}
-@media(max-width:480px){.grid{grid-template-columns:1fr}.head{height:60px}.brand{font-size:18px}nav a:nth-child(2){display:none}.visual{height:125px}}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5fa;color:#20233a;font-family:Arial,sans-serif}
+header{background:linear-gradient(120deg,#10152e,#454b91);color:white;padding:22px 16px}
+.top,.hero,.container{max-width:1100px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:900;letter-spacing:1px}
+.cart-button{background:white;color:#25294d;padding:10px 14px;border:0;border-radius:12px;font-weight:bold}
+.hero{padding:24px 0 12px}
+.hero h1{font-size:30px;margin:0 0 8px}
+.hero p{margin:0;color:#d9dcff}
+.container{padding:16px}
+.search{width:100%;padding:15px;border:1px solid #ddd;border-radius:12px;font-size:16px;outline:none}
+.categories{display:flex;gap:8px;overflow-x:auto;padding:15px 0}
+.categories button{border:0;padding:10px 15px;border-radius:30px;background:white;white-space:nowrap}
+.categories button.active{background:#414991;color:white}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.toolbar h2{font-size:19px}
+.toolbar button{border:0;padding:10px;border-radius:9px;background:white}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product{background:white;border-radius:15px;padding:12px;box-shadow:0 3px 12px #0000000a}
+.photo{height:110px;background:#f0f1f8;border-radius:12px;display:grid;place-items:center;font-size:48px}
+.product h3{font-size:14px;min-height:34px;margin:12px 0 5px}
+.tag{font-size:11px;color:#777}
+.price{color:#e14b58;font-size:17px;font-weight:bold}
+.actions{display:flex;gap:7px}
+.actions button{flex:1;border:0;border-radius:9px;padding:10px 5px}
+.add{background:#414991;color:white}
+.like{background:#f0f1fa}
+.panel{display:none;background:white;padding:18px;border-radius:15px;margin:15px 0}
+.cartitem{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #eee;padding:12px 0}
+.cartitem button{border:0;background:#ffe8e8;color:#b22;padding:7px 10px;border-radius:8px}
+.empty{grid-column:1/-1;text-align:center;padding:35px;background:white;border-radius:12px}
+footer{text-align:center;padding:28px;color:#777}
+footer strong{color:#414991}
+@media(min-width:650px){.products{grid-template-columns:repeat(4,1fr)}.photo{height:145px}.hero h1{font-size:38px}}
 </style>
 </head>
 <body>
-<header><div class="wrap head"><a class="brand" href="#">AH <b>DEALS</b></a><nav><a href="#san-deal">Săn deal</a><a href="#cach-hoat-dong">Cách hoạt động</a><a href="#luu-y">Lưu ý</a></nav></div></header>
-<main class="wrap">
-<section class="hero">
- <div><div class="eyebrow">Chọn món hữu ích · Mua sắm tỉnh táo</div><h1>Săn deal hay,<br><span class="grad">không mua linh tinh.</span></h1><p class="sub">AH DEALS là trang giới thiệu sản phẩm và ưu đãi. Anh có thể khám phá đồ công nghệ, phụ kiện điện thoại và vật dụng hằng ngày.</p></div>
- <div class="hero-art"><div class="big">🛍️</div><div><strong>Deal đáng xem mỗi ngày</strong><div class="muted">Gọn gàng · Dễ tìm · Minh bạch</div></div></div>
-</section>
-<section id="san-deal" class="section">
- <div class="sectiontop"><div><h2>Sản phẩm nổi bật</h2><div class="muted">Danh sách minh họa — chưa phải ưu đãi đang bán</div></div></div>
- <div class="searchbar"><input id="search" type="search" placeholder="Tìm tai nghe, sạc, phụ kiện..." aria-label="Tìm sản phẩm"></div>
- <div class="chips" id="filters"><button class="chip active" data-cat="all">Tất cả</button><button class="chip" data-cat="tech">Công nghệ</button><button class="chip" data-cat="phone">Phụ kiện điện thoại</button><button class="chip" data-cat="home">Đồ tiện ích</button></div>
- <div class="grid" id="products">
-  <article class="card" data-cat="tech" data-name="tai nghe bluetooth"><div class="visual">🎧</div><div class="content"><div class="category">Công nghệ</div><h3>Tai nghe Bluetooth</h3><div class="desc">Gợi ý tìm tai nghe dùng học tập, nghe nhạc và gọi điện.</div><div class="price">Giá: cập nhật sau</div><div class="commission">Hoa hồng: tùy chương trình</div><a class="action" href="#luu-y">Link sản phẩm chưa được thêm</a></div></article>
-  <article class="card" data-cat="phone" data-name="gia do dien thoai"><div class="visual">📱</div><div class="content"><div class="category">Phụ kiện điện thoại</div><h3>Giá đỡ điện thoại</h3><div class="desc">Tham khảo giá đỡ để bàn phục vụ học tập và xem video.</div><div class="price">Giá: cập nhật sau</div><div class="commission">Hoa hồng: tùy chương trình</div><a class="action" href="#luu-y">Link sản phẩm chưa được thêm</a></div></article>
-  <article class="card" data-cat="tech" data-name="sac du phong"><div class="visual">🔋</div><div class="content"><div class="category">Công nghệ</div><h3>Sạc dự phòng</h3><div class="desc">Ưu tiên sản phẩm có thông số rõ ràng và bảo hành minh bạch.</div><div class="price">Giá: cập nhật sau</div><div class="commission">Hoa hồng: tùy chương trình</div><a class="action" href="#luu-y">Link sản phẩm chưa được thêm</a></div></article>
-  <article class="card" data-cat="phone" data-name="cap sac dien thoai"><div class="visual">🔌</div><div class="content"><div class="category">Phụ kiện điện thoại</div><h3>Cáp sạc</h3><div class="desc">Chọn đúng chuẩn kết nối và công suất tương thích thiết bị.</div><div class="price">Giá: cập nhật sau</div><div class="commission">Hoa hồng: tùy chương trình</div><a class="action" href="#luu-y">Link sản phẩm chưa được thêm</a></div></article>
-  <article class="card" data-cat="home" data-name="den hoc tap"><div class="visual">💡</div><div class="content"><div class="category">Đồ tiện ích</div><h3>Đèn học</h3><div class="desc">Gợi ý đèn bàn có thể điều chỉnh độ sáng cho góc học tập.</div><div class="price">Giá: cập nhật sau</div><div class="commission">Hoa hồng: tùy chương trình</div><a class="action" href="#luu-y">Link sản phẩm chưa được thêm</a></div></article>
-  <article class="card" data-cat="home" data-name="binh nuoc"><div class="visual">🥤</div><div class="content"><div class="category">Đồ tiện ích</div><h3>Bình nước cá nhân</h3><div class="desc">Tham khảo bình nước dễ vệ sinh, chất liệu và dung tích rõ ràng.</div><div class="price">Giá: cập nhật sau</div><div class="commission">Hoa hồng: tùy chương trình</div><a class="action" href="#luu-y">Link sản phẩm chưa được thêm</a></div></article>
- </div><div class="empty" id="empty">Không tìm thấy sản phẩm phù hợp.</div>
-</section>
-<section id="cach-hoat-dong" class="section"><h2>Cách AH DEALS có thể kiếm tiền</h2><div class="how">
- <article><div class="num">BƯỚC 01</div><h3>Tham gia chương trình</h3><p class="muted">Đăng ký chương trình tiếp thị liên kết hợp lệ, đáp ứng yêu cầu tuổi và điều khoản.</p></article>
- <article><div class="num">BƯỚC 02</div><h3>Thêm link được cấp</h3><p class="muted">Chỉ đăng đường dẫn affiliate thật và thông tin sản phẩm đã kiểm tra.</p></article>
- <article><div class="num">BƯỚC 03</div><h3>Giới thiệu minh bạch</h3><p class="muted">Chia sẻ nội dung hữu ích. Hoa hồng chỉ phát sinh nếu đơn được nền tảng ghi nhận hợp lệ.</p></article>
- </div></section>
-<section id="luu-y" class="section"><div class="notice"><strong>Lưu ý quan trọng:</strong> Đây là website demo, chưa có link tiếp thị liên kết, giá bán trực tiếp hay hệ thống thanh toán. Không có khoản thu nhập nào được đảm bảo. Vì chủ website còn dưới 18 tuổi, hãy nhờ cha mẹ/người giám hộ kiểm tra điều kiện tham gia và đứng tên nếu chương trình yêu cầu. Không chia sẻ CCCD, mật khẩu, OTP hoặc thông tin ngân hàng trên trang này. Mọi sản phẩm cần được kiểm tra giá, chất lượng và điều khoản trước khi giới thiệu.</div></section>
+<header>
+  <div class="top">
+    <div class="logo">AH DEALS.</div>
+    <button class="cart-button" onclick="toggleCart()">🛒 Giỏ hàng (<span id="cartCount">0</span>)</button>
+  </div>
+  <div class="hero">
+    <h1>SĂN DEAL MỖI NGÀY</h1>
+    <p>Khám phá sản phẩm yêu thích cùng AH DEALS.</p>
+  </div>
+</header>
+<main class="container">
+  <input class="search" id="search" placeholder="🔍 Tìm kiếm sản phẩm..." aria-label="Tìm kiếm sản phẩm">
+  <div class="categories" id="categories"></div>
+  <div class="toolbar">
+    <h2>🛍️ Khám phá sản phẩm</h2>
+    <button onclick="showFavorites()">❤️ Yêu thích</button>
+  </div>
+  <section class="products" id="products"></section>
+  <section class="panel" id="cartPanel">
+    <h2>🛒 Giỏ hàng</h2>
+    <div id="cartItems"></div>
+    <h3 id="total">Tổng: 0đ</h3>
+    <button class="add" onclick="checkout()">Tiếp tục đặt hàng</button>
+  </section>
 </main>
-<footer><div class="wrap">© 2026 AH DEALS · Trang giới thiệu sản phẩm mẫu. Một số liên kết trong tương lai có thể là liên kết tiếp thị liên kết và sẽ được ghi chú rõ ràng.</div></footer>
+<footer><strong>AH DEALS</strong><p>Mua sắm thông minh mỗi ngày.</p><small>Giá và sản phẩm chỉ mang tính minh họa.</small></footer>
 <script>
-const search=document.getElementById('search'), cards=[...document.querySelectorAll('.card')], buttons=[...document.querySelectorAll('.chip')], empty=document.getElementById('empty');let category='all';
-function update(){let q=search.value.toLocaleLowerCase('vi');let shown=0;cards.forEach(c=>{let ok=(category==='all'||c.dataset.cat===category)&&c.dataset.name.includes(q);c.style.display=ok?'flex':'none';if(ok)shown++});empty.style.display=shown?'none':'block'}
-buttons.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.cat;buttons.forEach(x=>x.classList.toggle('active',x===b));update()}));search.addEventListener('input',update);
+const data = [
+["Tai nghe Bluetooth","Công nghệ","🎧",199000],["Chuột gaming","Công nghệ","🖱️",150000],["Bàn phím cơ","Công nghệ","⌨️",450000],["Sạc nhanh USB-C","Công nghệ","🔌",120000],["Ốp điện thoại","Công nghệ","📱",49000],["Giá đỡ điện thoại","Công nghệ","📲",65000],["Loa Bluetooth","Công nghệ","🔊",299000],["Đèn LED bàn","Công nghệ","💡",99000],["Quạt mini","Công nghệ","🌀",89000],["Đồng hồ thông minh","Công nghệ","⌚",399000],
+["Áo thun nam","Thời trang","👕",99000],["Áo hoodie","Thời trang","🧥",199000],["Quần jean","Thời trang","👖",220000],["Giày thể thao","Thời trang","👟",350000],["Dép đi trong nhà","Thời trang","🩴",59000],["Mũ lưỡi trai","Thời trang","🧢",79000],["Balo thời trang","Thời trang","🎒",199000],["Túi đeo chéo","Thời trang","👜",149000],["Thắt lưng","Thời trang","🪢",89000],["Ví nam","Thời trang","👛",120000],
+["Đèn ngủ","Nhà cửa","🌙",89000],["Gối ngủ","Nhà cửa","🛏️",120000],["Chăn mềm","Nhà cửa","🧶",199000],["Kệ để đồ","Nhà cửa","🗄️",150000],["Hộp đựng đồ","Nhà cửa","📦",59000],["Thảm trải sàn","Nhà cửa","🧩",130000],["Bình giữ nhiệt","Nhà cửa","🥤",99000],["Ly thủy tinh","Nhà cửa","🥛",45000],["Đồng hồ treo tường","Nhà cửa","🕒",160000],["Máy xông tinh dầu","Nhà cửa","🌿",220000],
+["Sữa rửa mặt","Làm đẹp","🧴",99000],["Kem dưỡng da","Làm đẹp","🧖",150000],["Son môi","Làm đẹp","💄",120000],["Lược chải tóc","Làm đẹp","💇",35000],["Máy sấy tóc","Làm đẹp","💨",250000],["Gương trang điểm","Làm đẹp","🪞",99000],["Túi mỹ phẩm","Làm đẹp","💅",79000],["Kem chống nắng","Làm đẹp","☀️",130000],["Bông tẩy trang","Làm đẹp","🧻",35000],["Kẹp tóc","Làm đẹp","🎀",25000],
+["Bình nước thể thao","Thể thao","🏃",89000],["Dây nhảy","Thể thao","🪢",45000],["Thảm tập yoga","Thể thao","🧘",180000],["Bóng đá","Thể thao","⚽",150000],["Găng tay tập","Thể thao","🥊",99000],["Túi thể thao","Thể thao","🏋️",170000],["Vợt cầu lông","Thể thao","🏸",220000],["Băng đô thể thao","Thể thao","🎽",35000],["Bình lắc nước","Thể thao","🥛",65000],["Dây kháng lực","Thể thao","💪",79000],
+["Sách kỹ năng","Sách","📚",89000],["Sổ tay","Sách","📓",35000],["Bút bi","Sách","🖊️",15000],["Đèn học","Sách","📖",120000],["Hộp bút","Sách","✏️",45000],["Giá đỡ sách","Sách","📚",79000],["Bút highlight","Sách","🖍️",25000],["Giấy ghi chú","Sách","📝",19000],["Balo học sinh","Sách","🎒",180000],["Máy tính cầm tay","Sách","🔢",250000]
+];
+let category="Tất cả",cart=[],favorites=[],favoriteMode=false;
+const $=id=>document.getElementById(id);
+const money=n=>n.toLocaleString("vi-VN")+"đ";
+function renderCategories(){
+ const cats=["Tất cả",...new Set(data.map(p=>p[1]))];
+ $("categories").innerHTML=cats.map(c=>`<button class="${c===category?"active":""}" onclick="chooseCategory('${c}')">${c}</button>`).join("");
+}
+function chooseCategory(c){category=c;favoriteMode=false;renderCategories();renderProducts();}
+function renderProducts(){
+ const q=$("search").value.trim().toLowerCase();
+ const list=data.map((p,i)=>({p,i})).filter(x=>(category==="Tất cả"||x.p[1]===category)&&x.p[0].toLowerCase().includes(q)&&(!favoriteMode||favorites.includes(x.i)));
+ $("products").innerHTML=list.length?list.map(x=>`<article class="product"><div class="photo">${x.p[2]}</div><h3>${x.p[0]}</h3><div class="tag">${x.p[1]}</div><p class="price">${money(x.p[3])}</p><div class="actions"><button class="add" onclick="addCart(${x.i})">+ Giỏ hàng</button><button class="like" onclick="toggleFavorite(${x.i})">${favorites.includes(x.i)?"❤️":"🤍"}</button></div></article>`).join(""):`<div class="empty">Không tìm thấy sản phẩm.</div>`;
+}
+function addCart(i){cart.push(i);updateCart();}
+function toggleFavorite(i){favorites=favorites.includes(i)?favorites.filter(x=>x!==i):[...favorites,i];renderProducts();}
+function showFavorites(){favoriteMode=true;renderProducts();}
+function updateCart(){
+ $("cartCount").textContent=cart.length;
+ $("cartItems").innerHTML=cart.length?cart.map((i,n)=>`<div class="cartitem"><span>${data[i][2]} ${data[i][0]}<br>${money(data[i][3])}</span><button onclick="removeCart(${n})">Xóa</button></div>`).join(""):"Giỏ hàng đang trống.";
+ $("total").textContent="Tổng: "+money(cart.reduce((s,i)=>s+data[i][3],0));
+}
+function removeCart(n){cart.splice(n,1);updateCart();}
+function toggleCart(){$("cartPanel").style.display=$("cartPanel").style.display==="block"?"none":"block";updateCart();}
+function checkout(){if(!cart.length)return alert("Giỏ hàng đang trống!");alert("Đây là giỏ hàng mẫu, chưa kết nối hệ thống đặt hàng.");}
+$("search").addEventListener("input",renderProducts);
+renderCategories();renderProducts();updateCart();
 </script>
-</body></html>
+</body>
+</html>

@@ -1,110 +1,131 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#171b38">
-<title>AH DEALS | Săn deal mỗi ngày</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10172a">
+<title>AH DEALS — Khám phá sản phẩm toàn cầu</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f4f5fa;color:#20233a;font-family:Arial,sans-serif}
-header{background:linear-gradient(120deg,#10152e,#454b91);color:white;padding:22px 16px}
-.top,.hero,.container{max-width:1100px;margin:auto}
-.top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:27px;font-weight:900;letter-spacing:1px}
-.cart-button{background:white;color:#25294d;padding:10px 14px;border:0;border-radius:12px;font-weight:bold}
-.hero{padding:24px 0 12px}
-.hero h1{font-size:30px;margin:0 0 8px}
-.hero p{margin:0;color:#d9dcff}
-.container{padding:16px}
-.search{width:100%;padding:15px;border:1px solid #ddd;border-radius:12px;font-size:16px;outline:none}
-.categories{display:flex;gap:8px;overflow-x:auto;padding:15px 0}
-.categories button{border:0;padding:10px 15px;border-radius:30px;background:white;white-space:nowrap}
-.categories button.active{background:#414991;color:white}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.toolbar h2{font-size:19px}
-.toolbar button{border:0;padding:10px;border-radius:9px;background:white}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.product{background:white;border-radius:15px;padding:12px;box-shadow:0 3px 12px #0000000a}
-.photo{height:110px;background:#f0f1f8;border-radius:12px;display:grid;place-items:center;font-size:48px}
-.product h3{font-size:14px;min-height:34px;margin:12px 0 5px}
-.tag{font-size:11px;color:#777}
-.price{color:#e14b58;font-size:17px;font-weight:bold}
-.actions{display:flex;gap:7px}
-.actions button{flex:1;border:0;border-radius:9px;padding:10px 5px}
-.add{background:#414991;color:white}
-.like{background:#f0f1fa}
-.panel{display:none;background:white;padding:18px;border-radius:15px;margin:15px 0}
-.cartitem{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #eee;padding:12px 0}
-.cartitem button{border:0;background:#ffe8e8;color:#b22;padding:7px 10px;border-radius:8px}
-.empty{grid-column:1/-1;text-align:center;padding:35px;background:white;border-radius:12px}
-footer{text-align:center;padding:28px;color:#777}
-footer strong{color:#414991}
-@media(min-width:650px){.products{grid-template-columns:repeat(4,1fr)}.photo{height:145px}.hero h1{font-size:38px}}
+:root{--navy:#10172a;--ink:#1b2337;--muted:#697386;--purple:#6259d9;--lav:#f0efff;--line:#e8ebf2;--bg:#f7f8fc;--green:#16794b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
+header{background:var(--navy);color:white}.nav{max-width:1200px;margin:auto;padding:17px 22px;display:flex;justify-content:space-between;align-items:center;gap:15px}.brand{font-size:25px;font-weight:950;letter-spacing:1.3px}.brand span{color:#aaa4ff}.navlinks{display:flex;gap:18px;align-items:center;font-size:13px;color:#d9deea}.navlinks a:hover{color:#aaa4ff}.navcart{border:1px solid #ffffff35;background:#ffffff12;color:white;padding:10px 13px;border-radius:12px}
+.hero{max-width:1200px;margin:auto;padding:35px 22px 42px;display:grid;grid-template-columns:1fr .85fr;gap:30px;align-items:center}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#b8b3ff;font-weight:800}.hero h1{font-size:clamp(34px,5vw,55px);line-height:1.05;letter-spacing:-1.8px;margin:12px 0}.hero p{color:#c7cede;line-height:1.7;max-width:560px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btn-main,.btn-outline{padding:12px 17px;border-radius:11px;font-weight:800;display:inline-block}.btn-main{background:#7770ed;color:white}.btn-outline{border:1px solid #ffffff50;color:white}.hero-photo{height:260px;border-radius:22px;overflow:hidden;position:relative;background:#252e43}.hero-photo img{width:100%;height:100%;object-fit:cover;opacity:.82}.photo-caption{position:absolute;bottom:13px;left:13px;background:#10172add;color:white;border-radius:9px;padding:8px 11px;font-size:11px}
+main{max-width:1200px;margin:auto;padding:22px}.searchbox{background:white;border:1px solid var(--line);border-radius:17px;padding:13px;box-shadow:0 8px 25px #17213a08}.searchline{display:flex;gap:9px}.searchline input{flex:1;min-width:0;border:0;outline:0;padding:9px;font-size:16px}.searchline button{border:0;background:var(--purple);color:white;border-radius:11px;padding:10px 17px;font-weight:800}.searchhint{font-size:11px;color:var(--muted);padding:5px 9px 0}
+.truststrip{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:18px 0 27px}.trustitem{background:white;border:1px solid var(--line);border-radius:14px;padding:14px}.trustitem b{display:block;font-size:13px;margin-bottom:4px}.trustitem span{font-size:11px;color:var(--muted);line-height:1.5}
+.section{margin:30px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}.section-head h2{font-size:23px;letter-spacing:-.5px;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}.section-head a{font-size:12px;color:var(--purple);font-weight:800}
+.category-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.category-tile{background:white;border:1px solid var(--line);border-radius:14px;padding:15px 9px;text-align:center;transition:.18s}.category-tile:hover{border-color:#b9b5ff;transform:translateY(-2px)}.category-tile .emoji{font-size:25px;display:block;margin-bottom:7px}.category-tile b{font-size:12px}
+.filterbar{display:flex;gap:8px;overflow:auto;padding:2px 0 14px}.filterbar button{border:1px solid var(--line);background:white;border-radius:25px;padding:9px 14px;white-space:nowrap;color:#596174;font-size:12px}.filterbar button.active{background:var(--navy);border-color:var(--navy);color:white}
+.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.product{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0;transition:.18s}.product:hover{transform:translateY(-3px);box-shadow:0 12px 28px #17213a0c}.product-image{height:180px;background:#eef0f6;position:relative}.product-image img{width:100%;height:100%;object-fit:cover;display:block}.product-badge{position:absolute;top:10px;left:10px;background:white;border-radius:20px;padding:6px 9px;font-size:10px;font-weight:800}.product-body{padding:12px}.product-category{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.product h3{font-size:14px;line-height:1.4;margin:6px 0;min-height:40px}.product-price{font-size:17px;font-weight:900;color:var(--purple)}.product-sub{font-size:10px;color:#9299a8;margin-top:3px;min-height:27px}.product-actions{display:flex;gap:7px;margin-top:10px}.product-actions button,.product-actions a{border:0;border-radius:9px;padding:9px 7px;font-size:11px;text-align:center}.details{background:var(--lav);color:#5149c5;flex:1;font-weight:800}.shop{background:var(--navy);color:white;flex:1;font-weight:800}.no-link{background:#eef0f5;color:#687184;flex:1}
+.empty{background:white;border:1px dashed #ccd1df;border-radius:15px;padding:25px;text-align:center;color:var(--muted);grid-column:1/-1}
+.panel{display:none;background:white;border:1px solid var(--line);border-radius:16px;padding:17px;margin:18px 0}.cart-row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:10px 0;font-size:13px}.remove{border:0;background:#fff0f0;color:#b33;border-radius:8px;padding:6px 9px}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.info-card{background:white;border:1px solid var(--line);border-radius:15px;padding:16px}.info-card h3{font-size:14px;margin:0 0 7px}.info-card p{font-size:12px;color:var(--muted);line-height:1.65;margin:0}
+footer{background:var(--navy);color:#d0d6e3;padding:30px 22px;margin-top:35px}.footer-inner{max-width:1200px;margin:auto;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:22px}.footer-inner h3{color:white;font-size:14px}.footer-inner p,.footer-inner a{font-size:12px;line-height:1.8;color:#b7c0d0}.copyright{max-width:1200px;margin:20px auto 0;padding-top:15px;border-top:1px solid #ffffff20;font-size:10px;color:#9da8bb}
+.modal{display:none;position:fixed;inset:0;background:#0c1220b8;z-index:10;align-items:center;justify-content:center;padding:16px}.modal.open{display:flex}.modal-card{background:white;border-radius:18px;max-width:650px;width:100%;max-height:90vh;overflow:auto;padding:18px;position:relative}.modal-close{float:right;border:0;background:#f0f1f6;border-radius:9px;padding:7px 11px}.modal-content{clear:both;padding-top:8px}.modal-content img{width:100%;max-height:270px;object-fit:cover;border-radius:13px}.modal-content p{font-size:13px;line-height:1.65;color:var(--muted)}.modal-links{display:flex;gap:8px;flex-wrap:wrap}.modal-links a{background:var(--navy);color:white;border-radius:9px;padding:10px 13px;font-size:12px;font-weight:800}
+@media(max-width:900px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.category-grid{grid-template-columns:repeat(3,1fr)}.truststrip{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.nav{padding:14px}.navlinks{display:none}.brand{font-size:21px}.hero{display:block;padding:28px 17px 32px}.hero-photo{height:180px;margin-top:22px}.hero h1{font-size:39px}main{padding:16px 13px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-image{height:145px}.product-body{padding:10px}.product h3{font-size:12px;min-height:36px}.product-price{font-size:15px}.product-actions button,.product-actions a{font-size:10px;padding:9px 4px}.category-grid{grid-template-columns:repeat(3,1fr);gap:7px}.category-tile{padding:12px 5px}.category-tile b{font-size:10px}.truststrip{gap:7px}.trustitem{padding:11px}.trustitem b{font-size:11px}.trustitem span{font-size:10px}.info-grid{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr}.section-head h2{font-size:20px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="top">
-    <div class="logo">AH DEALS.</div>
-    <button class="cart-button" onclick="toggleCart()">🛒 Giỏ hàng (<span id="cartCount">0</span>)</button>
-  </div>
-  <div class="hero">
-    <h1>SĂN DEAL MỖI NGÀY</h1>
-    <p>Khám phá sản phẩm yêu thích cùng AH DEALS.</p>
-  </div>
+ <div class="nav">
+  <a class="brand" href="#">AH <span>DEALS</span></a>
+  <nav class="navlinks"><a href="#categories">Danh mục</a><a href="#recommendations">Dành cho bạn</a><a href="#all-products">Sản phẩm</a><a href="#trust">Độ tin cậy</a></nav>
+  <button class="navcart" onclick="toggleCart()">🛒 Giỏ hàng <span id="cartCount">0</span></button>
+ </div>
+ <section class="hero">
+  <div><div class="eyebrow">Khám phá sản phẩm trong nước & quốc tế</div><h1>Mua sắm thông minh.<br>Chọn deal hợp gu.</h1><p>Tìm kiếm sản phẩm, khám phá từng danh mục và nhận gợi ý dựa trên những gì bạn quan tâm.</p><div class="hero-actions"><a class="btn-main" href="#all-products">Khám phá ngay</a><a class="btn-outline" href="#trust">Tìm hiểu AH DEALS</a></div></div>
+  <div class="hero-photo"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85" alt="Ảnh chụp sản phẩm thời trang"><div class="photo-caption">Khám phá nhiều lựa chọn trong một nơi</div></div>
+ </section>
 </header>
-<main class="container">
-  <input class="search" id="search" placeholder="🔍 Tìm kiếm sản phẩm..." aria-label="Tìm kiếm sản phẩm">
-  <div class="categories" id="categories"></div>
-  <div class="toolbar">
-    <h2>🛍️ Khám phá sản phẩm</h2>
-    <button onclick="showFavorites()">❤️ Yêu thích</button>
+<main>
+ <section class="searchbox" aria-label="Tìm kiếm sản phẩm">
+  <div class="searchline"><input id="searchInput" type="search" placeholder="Nhập tên sản phẩm, ví dụ: tai nghe, giày, balo..." autocomplete="off"><button onclick="runSearch()">Tìm kiếm</button></div>
+  <div class="searchhint">Tìm theo tên sản phẩm hoặc từ khóa. Lịch sử tìm kiếm trên thiết bị này giúp cá nhân hóa gợi ý.</div>
+ </section>
+ <section class="truststrip">
+  <div class="trustitem"><b>🔎 Thông tin rõ ràng</b><span>Phân biệt giá tham khảo và giá do cửa hàng niêm yết.</span></div>
+  <div class="trustitem"><b>🌍 Có thể gắn link quốc tế</b><span>Hỗ trợ đường dẫn cửa hàng trong nước và nước ngoài.</span></div>
+  <div class="trustitem"><b>🔐 Minh bạch liên kết</b><span>Thông báo khi đường dẫn có thể là liên kết tiếp thị.</span></div>
+  <div class="trustitem"><b>💡 Gợi ý theo quan tâm</b><span>Gợi ý dựa trên lượt xem và từ khóa tìm trên trình duyệt.</span></div>
+ </section>
+ <section class="section" id="categories">
+  <div class="section-head"><div><h2>Mua sắm theo danh mục</h2><p>Mỗi nhóm sản phẩm có khu vực riêng.</p></div></div>
+  <div class="category-grid" id="categoryTiles"></div>
+ </section>
+ <section class="section" id="recommendations">
+  <div class="section-head"><div><h2>Gợi ý dành cho bạn</h2><p id="recommendText">Gợi ý sẽ dần phù hợp hơn khi bạn xem hoặc tìm sản phẩm.</p></div></div>
+  <div class="product-grid" id="recommendGrid"></div>
+ </section>
+ <section class="section" id="all-products">
+  <div class="section-head"><div><h2>Tất cả sản phẩm</h2><p id="resultCount">Đang hiển thị danh sách sản phẩm mẫu.</p></div></div>
+  <div class="filterbar" id="filters"></div>
+  <div class="product-grid" id="productGrid"></div>
+ </section>
+ <section class="panel" id="cartPanel"><h2>Giỏ hàng tham khảo</h2><div id="cartItems"></div><h3 id="cartTotal">Tổng tham khảo: 0đ</h3><p style="font-size:11px;color:#778094">Giỏ hàng này chỉ lưu trên thiết bị hiện tại, chưa gửi đơn và chưa thanh toán.</p></section>
+ <section class="section" id="trust">
+  <div class="section-head"><div><h2>Thông tin giúp bạn mua sắm an tâm</h2><p>Thông tin trung thực để khách hiểu rõ vai trò của AH DEALS.</p></div></div>
+  <div class="info-grid">
+   <div class="info-card"><h3>AH DEALS là gì?</h3><p>AH DEALS là website tổng hợp và giới thiệu sản phẩm. Việc đặt hàng, giao hàng, đổi trả và bảo hành do cửa hàng/nhà bán chịu trách nhiệm.</p></div>
+   <div class="info-card"><h3>Giá và tình trạng hàng</h3><p>Giá mẫu trên website chỉ để minh họa. Khách cần kiểm tra giá, phí vận chuyển, thuế nhập khẩu, tình trạng hàng và điều kiện bán tại trang nhà bán trước khi mua.</p></div>
+   <div class="info-card"><h3>Liên kết tiếp thị</h3><p>Một số đường dẫn có thể là liên kết tiếp thị liên kết. AH DEALS có thể nhận hoa hồng nếu khách mua qua liên kết đó, không làm thay đổi giá do nhà bán quy định.</p></div>
   </div>
-  <section class="products" id="products"></section>
-  <section class="panel" id="cartPanel">
-    <h2>🛒 Giỏ hàng</h2>
-    <div id="cartItems"></div>
-    <h3 id="total">Tổng: 0đ</h3>
-    <button class="add" onclick="checkout()">Tiếp tục đặt hàng</button>
-  </section>
+ </section>
 </main>
-<footer><strong>AH DEALS</strong><p>Mua sắm thông minh mỗi ngày.</p><small>Giá và sản phẩm chỉ mang tính minh họa.</small></footer>
+<footer>
+ <div class="footer-inner">
+  <div><h3>AH DEALS</h3><p>Nền tảng khám phá sản phẩm trong nước và quốc tế. Chúng tôi giới thiệu sản phẩm và chuyển khách đến trang nhà bán.</p></div>
+  <div><h3>Thông tin</h3><p><a href="#trust">Giới thiệu</a><br><a href="#trust">Chính sách và lưu ý mua hàng</a><br><a href="#categories">Danh mục sản phẩm</a></p></div>
+  <div><h3>Liên hệ</h3><p>Chủ website cần bổ sung email hoặc kênh hỗ trợ chính thức tại đây trước khi quảng bá rộng rãi.</p></div>
+ </div>
+ <div class="copyright">© 2026 AH DEALS. Ảnh sản phẩm là ảnh chụp minh họa từ Unsplash, không khẳng định là ảnh đúng mã hàng tại nhà bán. Hãy kiểm tra thông tin trên trang cửa hàng trước khi đặt mua.</div>
+</footer>
+<div class="modal" id="productModal" onclick="if(event.target===this)closeModal()"><div class="modal-card"><button class="modal-close" onclick="closeModal()">Đóng ✕</button><div class="modal-content" id="modalContent"></div></div></div>
 <script>
-const data = [
-["Tai nghe Bluetooth","Công nghệ","🎧",199000],["Chuột gaming","Công nghệ","🖱️",150000],["Bàn phím cơ","Công nghệ","⌨️",450000],["Sạc nhanh USB-C","Công nghệ","🔌",120000],["Ốp điện thoại","Công nghệ","📱",49000],["Giá đỡ điện thoại","Công nghệ","📲",65000],["Loa Bluetooth","Công nghệ","🔊",299000],["Đèn LED bàn","Công nghệ","💡",99000],["Quạt mini","Công nghệ","🌀",89000],["Đồng hồ thông minh","Công nghệ","⌚",399000],
-["Áo thun nam","Thời trang","👕",99000],["Áo hoodie","Thời trang","🧥",199000],["Quần jean","Thời trang","👖",220000],["Giày thể thao","Thời trang","👟",350000],["Dép đi trong nhà","Thời trang","🩴",59000],["Mũ lưỡi trai","Thời trang","🧢",79000],["Balo thời trang","Thời trang","🎒",199000],["Túi đeo chéo","Thời trang","👜",149000],["Thắt lưng","Thời trang","🪢",89000],["Ví nam","Thời trang","👛",120000],
-["Đèn ngủ","Nhà cửa","🌙",89000],["Gối ngủ","Nhà cửa","🛏️",120000],["Chăn mềm","Nhà cửa","🧶",199000],["Kệ để đồ","Nhà cửa","🗄️",150000],["Hộp đựng đồ","Nhà cửa","📦",59000],["Thảm trải sàn","Nhà cửa","🧩",130000],["Bình giữ nhiệt","Nhà cửa","🥤",99000],["Ly thủy tinh","Nhà cửa","🥛",45000],["Đồng hồ treo tường","Nhà cửa","🕒",160000],["Máy xông tinh dầu","Nhà cửa","🌿",220000],
-["Sữa rửa mặt","Làm đẹp","🧴",99000],["Kem dưỡng da","Làm đẹp","🧖",150000],["Son môi","Làm đẹp","💄",120000],["Lược chải tóc","Làm đẹp","💇",35000],["Máy sấy tóc","Làm đẹp","💨",250000],["Gương trang điểm","Làm đẹp","🪞",99000],["Túi mỹ phẩm","Làm đẹp","💅",79000],["Kem chống nắng","Làm đẹp","☀️",130000],["Bông tẩy trang","Làm đẹp","🧻",35000],["Kẹp tóc","Làm đẹp","🎀",25000],
-["Bình nước thể thao","Thể thao","🏃",89000],["Dây nhảy","Thể thao","🪢",45000],["Thảm tập yoga","Thể thao","🧘",180000],["Bóng đá","Thể thao","⚽",150000],["Găng tay tập","Thể thao","🥊",99000],["Túi thể thao","Thể thao","🏋️",170000],["Vợt cầu lông","Thể thao","🏸",220000],["Băng đô thể thao","Thể thao","🎽",35000],["Bình lắc nước","Thể thao","🥛",65000],["Dây kháng lực","Thể thao","💪",79000],
-["Sách kỹ năng","Sách","📚",89000],["Sổ tay","Sách","📓",35000],["Bút bi","Sách","🖊️",15000],["Đèn học","Sách","📖",120000],["Hộp bút","Sách","✏️",45000],["Giá đỡ sách","Sách","📚",79000],["Bút highlight","Sách","🖍️",25000],["Giấy ghi chú","Sách","📝",19000],["Balo học sinh","Sách","🎒",180000],["Máy tính cầm tay","Sách","🔢",250000]
+// THÊM SẢN PHẨM: sao chép một mục trong mảng products, sửa name/category/price/image.
+// GẮN LINK QUỐC TẾ: thêm {label:"Amazon",url:"https://..."} vào internationalLinks.
+// GẮN LINK TRONG NƯỚC: thêm {label:"Shopee",url:"https://..."} vào localLinks.
+// Chỉ dùng URL sản phẩm/cửa hàng thật do anh kiểm tra; không để link mẫu hoặc link không rõ nguồn.
+const products=[
+{id:"p01",name:"Tai nghe chụp tai",category:"Công nghệ",emoji:"🎧",price:199000,currency:"VND",country:"Việt Nam",image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85",description:"Ảnh chụp tai nghe minh họa. Kiểm tra mẫu mã, thông số và bảo hành tại cửa hàng.",localLinks:[],internationalLinks:[]},
+{id:"p02",name:"Máy ảnh kỹ thuật số",category:"Công nghệ",emoji:"📷",price:2500000,currency:"VND",country:"Quốc tế",image:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=85",description:"Ảnh chụp máy ảnh minh họa. So sánh thông số, phí vận chuyển và thuế trước khi mua.",localLinks:[],internationalLinks:[]},
+{id:"p03",name:"Đồng hồ đeo tay",category:"Phụ kiện",emoji:"⌚",price:399000,currency:"VND",country:"Quốc tế",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85",description:"Ảnh chụp đồng hồ minh họa; không đại diện cho thương hiệu hoặc mã sản phẩm cụ thể.",localLinks:[],internationalLinks:[]},
+{id:"p04",name:"Balo đi học và đi làm",category:"Thời trang",emoji:"🎒",price:199000,currency:"VND",country:"Việt Nam",image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85",description:"Ảnh chụp balo minh họa. Kiểm tra kích thước, chất liệu và chính sách đổi trả.",localLinks:[],internationalLinks:[]},
+{id:"p05",name:"Giày sneaker",category:"Thời trang",emoji:"👟",price:350000,currency:"VND",country:"Quốc tế",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85",description:"Ảnh chụp giày minh họa. Xem bảng kích cỡ và điều kiện đổi size tại nhà bán.",localLinks:[],internationalLinks:[]},
+{id:"p06",name:"Áo khoác thời trang",category:"Thời trang",emoji:"🧥",price:299000,currency:"VND",country:"Quốc tế",image:"https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=900&q=85",description:"Ảnh chụp trang phục minh họa. Kiểm tra bảng size, chất liệu và phí đổi trả.",localLinks:[],internationalLinks:[]},
+{id:"p07",name:"Chăm sóc da",category:"Làm đẹp",emoji:"🧴",price:150000,currency:"VND",country:"Quốc tế",image:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85",description:"Ảnh chụp sản phẩm chăm sóc da minh họa. Kiểm tra thành phần và nguồn gốc tại nhà bán.",localLinks:[],internationalLinks:[]},
+{id:"p08",name:"Nước hoa",category:"Làm đẹp",emoji:"🌸",price:450000,currency:"VND",country:"Quốc tế",image:"https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=85",description:"Ảnh chụp chai nước hoa minh họa; kiểm tra dung tích, xuất xứ và tính xác thực.",localLinks:[],internationalLinks:[]},
+{id:"p09",name:"Máy sấy tóc",category:"Làm đẹp",emoji:"💨",price:250000,currency:"VND",country:"Việt Nam",image:"https://images.unsplash.com/photo-1522338242992-e1a54906a8da?auto=format&fit=crop&w=900&q=85",description:"Ảnh chụp dụng cụ làm đẹp minh họa. Kiểm tra công suất, điện áp và bảo hành.",localLinks:[],internationalLinks:[]},
+{id:"p10",name:"Đèn bàn",category:"Nhà cửa",emoji:"💡",price:120000,currency:"VND",country:"Quốc tế",image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=85",description:"Ảnh chụp đèn bàn minh họa. Kiểm tra kích thước, loại bóng và nguồn điện.",localLinks:[],internationalLinks:[]},
+{id:"p11",name:"Ghế làm việc",category:"Nhà cửa",emoji:"🪑",price:890000,currency:"VND",country:"Quốc tế",image:"https://images.unsplash.com/photo-1505797149-43b0069ec26b?auto=format&fit=crop&w=900&q=85",description:"Ảnh chụp ghế minh họa. Kiểm tra kích thước, tải trọng và chi phí vận chuyển.",localLinks:[],internationalLinks:[]},
+{id:"p12",name:"Bình giữ nhiệt",category:"Nhà cửa",emoji:"🥤",price:99000,currency:"VND",country:"Việt Nam",image:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=85",description:"Ảnh chụp bình nước minh họa. Kiểm tra dung tích và chất liệu tại nhà bán.",localLinks:[],internationalLinks:[]},
+{id:"p13",name:"Thảm tập yoga",category:"Thể thao",emoji:"🧘",price:180000,currency:"VND",country:"Quốc tế",image:"https://images.unsplash.com/photo-1592432678016-e910b452f9a2?auto=format&fit=crop&w=900&q=85",description:"Ảnh chụp dụng cụ tập luyện minh họa. Kiểm tra độ dày và kích thước.",localLinks:[],internationalLinks:[]},
+{id:"p14",name:"Bóng đá",category:"Thể thao",emoji:"⚽",price:150000,currency:"VND",country:"Việt Nam",image:"https://images.unsplash.com/photo-1614632537423-1e6c2e7e0f4c?auto=format&fit=crop&w=900&q=85",description:"Ảnh chụp bóng thể thao minh họa. Kiểm tra kích cỡ và chất liệu.",localLinks:[],internationalLinks:[]},
+{id:"p15",name:"Bình nước thể thao",category:"Thể thao",emoji:"🏃",price:89000,currency:"VND",country:"Quốc tế",image:"https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=900&q=85",description:"Ảnh chụp bình nước minh họa. Kiểm tra dung tích và khả năng chống rò rỉ.",localLinks:[],internationalLinks:[]},
+{id:"p16",name:"Sách bìa mềm",category:"Sách",emoji:"📚",price:89000,currency:"VND",country:"Việt Nam",image:"https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=900&q=85",description:"Ảnh chụp sách minh họa. Kiểm tra tên sách, tác giả và phiên bản tại nhà bán.",localLinks:[],internationalLinks:[]},
+{id:"p17",name:"Sổ tay",category:"Sách",emoji:"📓",price:35000,currency:"VND",country:"Quốc tế",image:"https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=900&q=85",description:"Ảnh chụp sổ và văn phòng phẩm minh họa. Kiểm tra kích thước và số trang.",localLinks:[],internationalLinks:[]},
+{id:"p18",name:"Bút viết",category:"Sách",emoji:"🖊️",price:25000,currency:"VND",country:"Việt Nam",image:"https://images.unsplash.com/photo-1455390582262-044cdead802a?auto=format&fit=crop&w=900&q=85",description:"Ảnh chụp dụng cụ viết minh họa. Kiểm tra loại ngòi và số lượng.",localLinks:[],internationalLinks:[]}
 ];
-let category="Tất cả",cart=[],favorites=[],favoriteMode=false;
-const $=id=>document.getElementById(id);
-const money=n=>n.toLocaleString("vi-VN")+"đ";
-function renderCategories(){
- const cats=["Tất cả",...new Set(data.map(p=>p[1]))];
- $("categories").innerHTML=cats.map(c=>`<button class="${c===category?"active":""}" onclick="chooseCategory('${c}')">${c}</button>`).join("");
-}
-function chooseCategory(c){category=c;favoriteMode=false;renderCategories();renderProducts();}
-function renderProducts(){
- const q=$("search").value.trim().toLowerCase();
- const list=data.map((p,i)=>({p,i})).filter(x=>(category==="Tất cả"||x.p[1]===category)&&x.p[0].toLowerCase().includes(q)&&(!favoriteMode||favorites.includes(x.i)));
- $("products").innerHTML=list.length?list.map(x=>`<article class="product"><div class="photo">${x.p[2]}</div><h3>${x.p[0]}</h3><div class="tag">${x.p[1]}</div><p class="price">${money(x.p[3])}</p><div class="actions"><button class="add" onclick="addCart(${x.i})">+ Giỏ hàng</button><button class="like" onclick="toggleFavorite(${x.i})">${favorites.includes(x.i)?"❤️":"🤍"}</button></div></article>`).join(""):`<div class="empty">Không tìm thấy sản phẩm.</div>`;
-}
-function addCart(i){cart.push(i);updateCart();}
-function toggleFavorite(i){favorites=favorites.includes(i)?favorites.filter(x=>x!==i):[...favorites,i];renderProducts();}
-function showFavorites(){favoriteMode=true;renderProducts();}
-function updateCart(){
- $("cartCount").textContent=cart.length;
- $("cartItems").innerHTML=cart.length?cart.map((i,n)=>`<div class="cartitem"><span>${data[i][2]} ${data[i][0]}<br>${money(data[i][3])}</span><button onclick="removeCart(${n})">Xóa</button></div>`).join(""):"Giỏ hàng đang trống.";
- $("total").textContent="Tổng: "+money(cart.reduce((s,i)=>s+data[i][3],0));
-}
-function removeCart(n){cart.splice(n,1);updateCart();}
-function toggleCart(){$("cartPanel").style.display=$("cartPanel").style.display==="block"?"none":"block";updateCart();}
-function checkout(){if(!cart.length)return alert("Giỏ hàng đang trống!");alert("Đây là giỏ hàng mẫu, chưa kết nối hệ thống đặt hàng.");}
-$("search").addEventListener("input",renderProducts);
-renderCategories();renderProducts();updateCart();
+const categories=[["Công nghệ","📱"],["Thời trang","👕"],["Làm đẹp","🧴"],["Nhà cửa","🏠"],["Thể thao","⚽"],["Sách","📚"],["Phụ kiện","⌚"]];
+const $=id=>document.getElementById(id),money=n=>Number(n).toLocaleString("vi-VN")+"đ";
+let activeCategory="Tất cả",cart=[];
+function safeRead(key,fallback){try{return JSON.parse(localStorage.getItem(key))||fallback}catch(e){return fallback}}
+function save(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(e){}}
+let historyData=safeRead("ahDealsHistory",{views:[],searches:[]});
+function trackView(id){historyData.views=[id,...historyData.views.filter(x=>x!==id)].slice(0,20);save("ahDealsHistory",historyData);renderRecommendations()}
+function trackSearch(q){if(!q)return;historyData.searches=[q,...historyData.searches.filter(x=>x!==q)].slice(0,12);save("ahDealsHistory",historyData);renderRecommendations()}
+function linksFor(p){return [...(p.localLinks||[]),...(p.internationalLinks||[])].filter(x=>x.url&&/^https?:\/\//i.test(x.url))}
+function productCard(p){let has=linksFor(p).length>0;return `<article class="product"><div class="product-image"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='#e9eaf2'"><span class="product-badge">${p.country}</span></div><div class="product-body"><div class="product-category">${p.category}</div><h3>${p.name}</h3><div class="product-price">${money(p.price)}</div><div class="product-sub">Giá tham khảo · ${p.currency}</div><div class="product-actions"><button class="details" onclick="openProduct('${p.id}')">Chi tiết</button>${has?`<a class="shop" href="${linksFor(p)[0].url}" target="_blank" rel="noopener noreferrer">Đến cửa hàng ↗</a>`:`<span class="no-link">Chưa gắn link</span>`}</div></div></article>`}
+function renderTiles(){$("categoryTiles").innerHTML=categories.map(([c,e])=>`<a class="category-tile" href="#all-products" onclick="setCategory('${c}')"><span class="emoji">${e}</span><b>${c}</b></a>`).join("")}
+function renderFilters(){let names=["Tất cả",...categories.map(x=>x[0])];$("filters").innerHTML=names.map(c=>`<button class="${activeCategory===c?"active":""}" onclick="setCategory('${c}')">${c}</button>`).join("")}
+function setCategory(c){activeCategory=c;renderFilters();renderProducts();document.getElementById("all-products").scrollIntoView({behavior:"smooth"})}
+function renderProducts(){let q=$("searchInput").value.toLowerCase().trim();let list=products.filter(p=>(activeCategory==="Tất cả"||p.category===activeCategory)&&(!q||(p.name+" "+p.category+" "+p.description).toLowerCase().includes(q)));$("resultCount").textContent=`Có ${list.length} sản phẩm phù hợp`; $("productGrid").innerHTML=list.length?list.map(productCard).join(""):`<div class="empty">Không tìm thấy sản phẩm. Thử từ khóa khác nhé.</div>`}
+function renderRecommendations(){let interests=[];historyData.views.forEach(id=>{let p=products.find(x=>x.id===id);if(p)interests.push(p.category)});historyData.searches.forEach(q=>products.forEach(p=>{if((p.name+" "+p.category).toLowerCase().includes(q.toLowerCase()))interests.push(p.category)}));let counts={};interests.forEach(c=>counts[c]=(counts[c]||0)+1);let preferred=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]);let rec=products.filter(p=>!historyData.views.includes(p.id)).sort((a,b)=>(preferred.indexOf(b.category)>=0?counts[b.category]:0)-(preferred.indexOf(a.category)>=0?counts[a.category]:0)).slice(0,4);$("recommendText").textContent=preferred.length?`Gợi ý dựa trên danh mục bạn đã xem hoặc tìm: ${preferred.slice(0,2).join(", ")}.`:"Xem hoặc tìm vài sản phẩm để AH DEALS hiểu nhóm hàng bạn quan tâm hơn."; $("recommendGrid").innerHTML=rec.map(productCard).join("")||`<div class="empty">Bạn đã xem hầu hết sản phẩm mẫu. Khám phá toàn bộ danh mục bên dưới nhé.</div>`}
+function runSearch(){let q=$("searchInput").value.trim();trackSearch(q);activeCategory="Tất cả";renderFilters();renderProducts();document.getElementById("all-products").scrollIntoView({behavior:"smooth"})}
+$("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")runSearch()});
+function openProduct(id){let p=products.find(x=>x.id===id);if(!p)return;trackView(id);let links=linksFor(p);$("modalContent").innerHTML=`<img src="${p.image}" alt="${p.name}"><h2>${p.name}</h2><b style="color:#6259d9">${money(p.price)} · giá tham khảo</b><p>${p.description}</p><p><b>Danh mục:</b> ${p.category} &nbsp; <b>Nguồn hàng:</b> ${p.country}</p><p style="font-size:11px">Ảnh minh họa có thể khác sản phẩm thực tế. Hãy kiểm tra đúng mẫu, giá, phí vận chuyển, thuế và chính sách đổi trả tại cửa hàng.</p><div class="modal-links">${links.length?links.map(l=>`<a href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>`).join(""):"<span style='font-size:12px;color:#778094'>Chưa có đường dẫn cửa hàng. Người quản trị cần thêm link sản phẩm thật.</span>"}</div>`;$("productModal").classList.add("open")}
+function closeModal(){$("productModal").classList.remove("open")}
+function toggleCart(){$("cartPanel").style.display=$("cartPanel").style.display==="block"?"none":"block";$("cartPanel").scrollIntoView({behavior:"smooth"})}
+renderTiles();renderFilters();renderProducts();renderRecommendations();
 </script>
 </body>
 </html>
